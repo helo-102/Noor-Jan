@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Noor — XhuraiL ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-1: #fff0f5;
+      --bg-2: #ffe4ec;
+      --bg-3: #ffd6e5;
+      --card-bg: rgba(255, 255, 255, 0.86);
+      --rose: #e11d48;
+      --rose-dark: #be123c;
+      --rose-soft: #fecdd3;
+      --ink: #3b1222;
+      --muted: #7c3a52;
+      --gold: #f59e0b;
+      --shadow: 0 20px 50px rgba(190, 24, 93, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(135deg, var(--bg-1), var(--bg-2), var(--bg-3));
+      background-size: 220% 220%;
+      animation: bgShift 12s ease infinite;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    @keyframes bgShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .floating-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .float-item {
+      position: absolute;
+      bottom: -40px;
+      font-size: 20px;
+      opacity: 0;
+      animation: floatUp linear infinite;
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg) scale(0.85);
+        opacity: 0;
+      }
+      12% {
+        opacity: 0.85;
+      }
+      50% {
+        transform: translateY(-50vh) translateX(18px) rotate(12deg) scale(1);
+      }
+      88% {
+        opacity: 0.75;
+      }
+      100% {
+        transform: translateY(-110vh) translateX(-16px) rotate(-10deg) scale(1.05);
+        opacity: 0;
+      }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 28px 18px 64px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 28px;
+      padding: 32px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+      text-align: center;
+      animation: fadeSlideUp 0.8s ease both;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(22px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .badge {
+      display: inline-block;
+      background: #ffe4e6;
+      color: var(--rose-dark);
+      font-weight: 600;
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      border: 1px solid #fda4af;
+    }
+
+    .script-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.8rem, 8vw, 4.2rem);
+      color: var(--rose-dark);
+      line-height: 1.1;
+      margin-bottom: 8px;
+      text-shadow: 0 4px 16px rgba(225, 29, 72, 0.14);
+    }
+
+    .sub-greeting {
+      font-size: 1.05rem;
+      color: var(--muted);
+      margin-bottom: 22px;
+      line-height: 1.6;
+    }
+
+    .sorry-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #fb7185, #e11d48);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 13px 26px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(225, 29, 72, 0.32);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .sorry-pill-btn:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 14px 28px rgba(225, 29, 72, 0.4);
+    }
+
+    .sorry-pill-btn:active {
+      transform: scale(0.97);
+    }
+
+    .sorry-pop-note {
+      margin-top: 14px;
+      min-height: 24px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--rose-dark);
+    }
+
+    /* Cake Section */
+    .cake-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 10px auto 14px;
+      padding: 18px 12px 6px;
+    }
+
+    .candles {
+      display: flex;
+      gap: 26px;
+      justify-content: center;
+      align-items: flex-end;
+      margin-bottom: -4px;
+      z-index: 3;
+    }
+
+    .candle {
+      position: relative;
+      width: 12px;
+      height: 38px;
+      border-radius: 6px 6px 3px 3px;
+      background: repeating-linear-gradient(
+        45deg,
+        #fff,
+        #fff 5px,
+        #fb7185 5px,
+        #fb7185 10px
+      );
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.12);
+    }
+
+    .flame {
+      position: absolute;
+      top: -22px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 14px;
+      height: 20px;
+      background: radial-gradient(circle at 50% 70%, #fffbeb 15%, #fbbf24 55%, #f97316 95%);
+      border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+      box-shadow: 0 0 14px #fbbf24, 0 0 26px #fb923c;
+      animation: flicker 0.35s infinite alternate ease-in-out;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .blown .flame {
+      opacity: 0;
+      transform: translateX(-50%) scale(0.2);
+      animation: none;
+    }
+
+    .smoke {
+      position: absolute;
+      top: -24px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .blown .smoke {
+      animation: puffSmoke 1.4s ease-out forwards;
+    }
+
+    @keyframes puffSmoke {
+      0% { opacity: 0.8; transform: translate(-50%, 0) scale(0.8); }
+      100% { opacity: 0; transform: translate(-50%, -24px) scale(1.4); }
+    }
+
+    @keyframes flicker {
+      0% { transform: translateX(-50%) rotate(-3deg) scale(0.96); }
+      100% { transform: translateX(-50%) rotate(3deg) scale(1.06); }
+    }
+
+    .cake-top {
+      width: 190px;
+      height: 46px;
+      background: linear-gradient(180deg, #ff85a1, #fb6f92);
+      border-radius: 18px 18px 8px 8px;
+      position: relative;
+      z-index: 2;
+      box-shadow: inset 0 3px 8px rgba(255, 255, 255, 0.45);
+      display: flex;
+      justify-content: space-around;
+      padding: 0 10px;
+    }
+
+    .drip {
+      width: 16px;
+      height: 22px;
+      background: #ff85a1;
+      border-radius: 0 0 12px 12px;
+      margin-top: 28px;
+    }
+
+    .drip.tall {
+      height: 30px;
+    }
+
+    .cake-bottom {
+      width: 230px;
+      height: 68px;
+      background: linear-gradient(180deg, #f472b6, #db2777);
+      border-radius: 10px 10px 18px 18px;
+      margin-top: -4px;
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      font-size: 0.92rem;
+      box-shadow: 0 10px 22px rgba(219, 39, 119, 0.25);
+    }
+
+    .cake-plate {
+      width: 268px;
+      height: 14px;
+      background: linear-gradient(90deg, #fce7f3, #ffffff, #fce7f3);
+      border-radius: 999px;
+      margin-top: 4px;
+      box-shadow: 0 6px 16px rgba(131, 24, 67, 0.16);
+    }
+
+    .wish-btn {
+      margin-top: 16px;
+      background: #fff;
+      color: var(--rose-dark);
+      border: 2px solid #fda4af;
+      border-radius: 999px;
+      padding: 10px 22px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .wish-btn:hover {
+      background: #ffe4e6;
+      transform: translateY(-1px);
+    }
+
+    .wish-status {
+      margin-top: 10px;
+      font-size: 0.92rem;
+      color: var(--muted);
+      min-height: 22px;
+    }
+
+    /* Letter Section */
+    .letter-box {
+      text-align: left;
+      background: #fffafc;
+      border: 1.5px dashed #fda4af;
+      border-radius: 22px;
+      padding: 24px 20px;
+    }
+
+    .letter-heading {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.2rem;
+      color: var(--rose-dark);
+      margin-bottom: 10px;
+    }
+
+    .letter-box p {
+      font-size: 0.98rem;
+      line-height: 1.8;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .letter-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .sign-off {
+      font-weight: 700;
+      color: var(--rose-dark);
+      margin-top: 8px;
+    }
+
+    /* Forgiveness Arena */
+    .forgive-question {
+      font-size: clamp(1.35rem, 4.5vw, 1.8rem);
+      font-weight: 700;
+      color: var(--rose-dark);
+      margin-bottom: 8px;
+    }
+
+    .forgive-sub {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+
+    .arena {
+      position: relative;
+      min-height: 170px;
+      border-radius: 20px;
+      background: linear-gradient(180deg, #fff5f8, #ffe4ec);
+      border: 1px solid #fecdd3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 20px;
+      overflow: hidden;
+    }
+
+    .btn-yes {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 13px 28px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 22px rgba(5, 150, 105, 0.28);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      z-index: 2;
+    }
+
+    .btn-yes:hover {
+      transform: scale(1.06);
+      box-shadow: 0 14px 26px rgba(5, 150, 105, 0.36);
+    }
+
+    .btn-no {
+      background: #fff;
+      color: var(--rose-dark);
+      border: 2px solid #fda4af;
+      border-radius: 999px;
+      padding: 12px 24px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(225, 29, 72, 0.12);
+      transition: transform 0.16s ease;
+      z-index: 2;
+    }
+
+    .plea-text {
+      margin-top: 14px;
+      min-height: 24px;
+      font-weight: 600;
+      color: var(--rose-dark);
+      font-size: 0.95rem;
+    }
+
+    .celebration-box {
+      display: none;
+      margin-top: 18px;
+      padding: 22px 18px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #fff1f2, #ffe4e6);
+      border: 2px solid #fb7185;
+      animation: fadeSlideUp 0.5s ease both;
+    }
+
+    .celebration-box.show {
+      display: block;
+    }
+
+    .celebration-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.5rem;
+      color: var(--rose-dark);
+      margin-bottom: 6px;
+    }
+
+    .celebration-msg {
+      color: var(--ink);
+      line-height: 1.7;
+      font-size: 0.98rem;
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 24px 16px;
+        border-radius: 22px;
+      }
+      .letter-box {
+        padding: 18px 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="floating-layer" id="floatingLayer" aria-hidden="true"></div>
+
+  <main class="container">
+    <!-- Hero / Greeting Card -->
+    <section class="card">
+      <div class="badge">Belated Birthday &amp; Dil Se Sorry 🌹</div>
+      <h1 class="script-title">Happy Birthday, Noor</h1>
+      <p class="sub-greeting">
+        Meri pyari <strong>XhuraiL</strong> — Meri <strong>Jaan</strong> ❤️<br />
+        Late wish karne ki galti ke liye dil se maafi, aur bohot saara pyaar.
+      </p>
+      <button class="sorry-pill-btn" id="sorryBtn" type="button">
+        🥺 I'm Sorry, Meri Jaan
+      </button>
+      <div class="sorry-pop-note" id="sorryNote"></div>
+    </section>
+
+    <!-- Animated Birthday Cake Card -->
+    <section class="card">
+      <div class="badge">Make a Wish ✨</div>
+      <h2 style="font-size: 1.3rem; color: var(--rose-dark); margin-bottom: 6px;">
+        Cake Tayyar Hai, XhuraiL 🎂
+      </h2>
+      <p style="color: var(--muted); font-size: 0.93rem;">
+        Candles bujhao aur apni har khwahish maango—Allah poori kare.
+      </p>
+
+      <div class="cake-stage" id="cakeStage">
+        <div class="candles" id="candles">
+          <div class="candle">
+            <div class="flame"></div>
+            <div class="smoke">💨</div>
+          </div>
+          <div class="candle">
+            <div class="flame"></div>
+            <div class="smoke">💨</div>
+          </div>
+          <div class="candle">
+            <div class="flame"></div>
+            <div class="smoke">💨</div>
+          </div>
+        </div>
+        <div class="cake-top">
+          <div class="drip"></div>
+          <div class="drip tall"></div>
+          <div class="drip"></div>
+          <div class="drip tall"></div>
+          <div class="drip"></div>
+        </div>
+        <div class="cake-bottom">Happy Birthday Noor ❤️</div>
+        <div class="cake-plate"></div>
+      </div>
+
+      <button class="wish-btn" id="blowBtn" type="button">🌬️ Blow Candles &amp; Make a Wish</button>
+      <div class="wish-status" id="wishStatus">Candles jal rahi hain... button dabao!</div>
+    </section>
+
+    <!-- Romantic Apology Letter -->
+    <section class="card">
+      <div class="letter-box">
+        <div class="letter-heading">Meri Jaan Noor ke Naam...</div>
+        <p>
+          Meri <strong>XhuraiL</strong>, mujhe achhi tarah pata hai ke tumhara birthday mere liye kitna khaas hona chahiye tha aur sab se pehle wish ka haq sirf tumhara tha. Mujhse jo bhool hui, us ka mujhe sachay dil se afsos hai.
+        </p>
+        <p>
+          Birthday wish waqt par na kar paana meri galti thi, lekin tum meri zindagi mein kitni anmol ho, ye main aik pal ke liye bhi nahi bhoolta. Tumhari muskurahat meri sab se badi khushi hai, aur tumhara naraz hona mera dil bhaari kar deta hai.
+        </p>
+        <p>
+          Allah kare ke tumhara aane wala har din roshni, sukoon aur bepanah khushiyon se bhara ho, aur tumhari har sachhi dua qabool ho. Main apni galti poori tarah maanta hoon—bas apni <strong>Jaan</strong> ki ek pyari si smile chahta hoon.
+        </p>
+        <p class="sign-off">Hamesha tumhara, sirf tumhara ❤️</p>
+      </div>
+    </section>
+
+    <!-- Playful Forgiveness Section -->
+    <section class="card">
+      <div class="badge">Aakhri Sawal 💌</div>
+      <h2 class="forgive-question">Will you forgive me, my love?</h2>
+      <p class="forgive-sub">Noor (Meri Jaan), kya apne is pagal ko maaf karogi?</p>
+
+      <div class="arena" id="arena">
+        <button class="btn-yes" id="yesBtn" type="button">Haan, Maaf Kiya ❤️🥰</button>
+        <button class="btn-no" id="noBtn" type="button">Abhi Nahi 🙄</button>
+      </div>
+
+      <div class="plea-text" id="pleaText"></div>
+
+      <div class="celebration-box" id="celebrationBox">
+        <div class="celebration-title">Shukriya Meri Jaan! 👑🌹</div>
+        <p class="celebration-msg">
+          Tumne maaf kar diya, ab dil ko sukoon mil gaya ❤️<br />
+          Belated Happy Birthday once again, <strong>XhuraiL</strong> — I love you endlessly! 🥺✨
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Floating hearts, roses, and sparkles
+    const floatingLayer = document.getElementById('floatingLayer');
+    const symbols = ['❤️', '💖', '🌹', '✨', '💕', '🌸', '💗'];
+
+    for (let i = 0; i < 22; i++) {
+      const el = document.createElement('span');
+      el.className = 'float-item';
+      el.textContent = symbols[i % symbols.length];
+      el.style.left = Math.random() * 100 + '%';
+      el.style.fontSize = (16 + Math.random() * 14) + 'px';
+      el.style.animationDuration = (8 + Math.random() * 9) + 's';
+      el.style.animationDelay = (Math.random() * 8) + 's';
+      floatingLayer.appendChild(el);
+    }
+
+    // "I'm Sorry" button interaction
+    const sorryBtn = document.getElementById('sorryBtn');
+    const sorryNote = document.getElementById('sorryNote');
+    const sorryMessages = [
+      'Sach mein bohat dil se sorry meri jaan 🥺❤️',
+      'XhuraiL, tumhari narazgi bardasht nahi hoti 😭💕',
+      'Ek chance aur do apni Jaan ko, aage se har baat ka khayal rakhunga 🌹✨',
+      'Happy Birthday again, meri princess 👑❤️'
+    ];
+    let sorryIdx = 0;
+
+    sorryBtn.addEventListener('click', () => {
+      sorryNote.textContent = sorryMessages[sorryIdx % sorryMessages.length];
+      sorryIdx++;
+      spawnBurst(sorryBtn, ['❤️', '🥺', '🌹']);
+    });
+
+    // Cake candle blowing interaction
+    const blowBtn = document.getElementById('blowBtn');
+    const candles = document.getElementById('candles');
+    const wishStatus = document.getElementById('wishStatus');
+    let isBlown = false;
+
+    blowBtn.addEventListener('click', () => {
+      if (!isBlown) {
+        candles.classList.add('blown');
+        isBlown = true;
+        blowBtn.textContent = '🕯️ Relight Candles';
+        wishStatus.textContent = 'Wish maang li? Allah tumhari har dua qabool kare, Noor! ✨🎂';
+        spawnBurst(blowBtn, ['🎂', '✨', '🎉', '❤️']);
+      } else {
+        candles.classList.remove('blown');
+        isBlown = false;
+        blowBtn.textContent = '🌬️ Blow Candles & Make a Wish';
+        wishStatus.textContent = 'Candles dobara jal gayin — ek aur wish maang lo!';
+      }
+    });
+
+    // Runaway "Abhi Nahi" button + Forgiveness celebration
+    const arena = document.getElementById('arena');
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const pleaText = document.getElementById('pleaText');
+    const celebrationBox = document.getElementById('celebrationBox');
+
+    const pleas = [
+      'Arey XhuraiL, button bhaag kyun raha hai? 😂❤️',
+      'Meri Jaan, maan bhi jao na! 🥺',
+      'Itna gussa achha nahi hota meri princess 👑💕',
+      'Ek pyari si smile de do bas! 🌹',
+      'Dil se maafi maang raha hoon, haan kar do na ❤️'
+    ];
+    let pleaCount = 0;
+
+    function moveNoButton() {
+      const arenaRect = arena.getBoundingClientRect();
+      const btnRect = noBtn.getBoundingClientRect();
+
+      const maxX = Math.max(10, arenaRect.width - btnRect.width - 16);
+      const maxY = Math.max(10, arenaRect.height - btnRect.height - 16);
+
+      const randX = Math.floor(Math.random() * maxX);
+      const randY = Math.floor(Math.random() * maxY);
+
+      noBtn.style.position = 'absolute';
+      noBtn.style.left = randX + 'px';
+      noBtn.style.top = randY + 'px';
+
+      pleaText.textContent = pleas[pleaCount % pleas.length];
+      pleaCount++;
+    }
+
+    noBtn.addEventListener('mouseenter', moveNoButton);
+    noBtn.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      moveNoButton();
+    }, { passive: false });
+    noBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      moveNoButton();
+    });
+
+    yesBtn.addEventListener('click', () => {
+      celebrationBox.classList.add('show');
+      noBtn.style.display = 'none';
+      pleaText.textContent = '';
+      spawnBurst(yesBtn, ['❤️', '💖', '🌹', '🎉', '👑']);
+      celebrationBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+
+    function spawnBurst(anchorEl, emojis) {
+      const rect = anchorEl.getBoundingClientRect();
+      for (let i = 0; i < 10; i++) {
+        const spark = document.createElement('span');
+        spark.textContent = emojis[i % emojis.length];
+        spark.style.position = 'fixed';
+        spark.style.left = (rect.left + rect.width / 2) + 'px';
+        spark.style.top = (rect.top + rect.height / 2) + 'px';
+        spark.style.fontSize = '20px';
+        spark.style.pointerEvents = 'none';
+        spark.style.zIndex = '50';
+        spark.style.transition = 'transform 0.85s ease-out, opacity 0.85s ease-out';
+        document.body.appendChild(spark);
+
+        const angle = (Math.PI * 2 * i) / 10;
+        const dist = 65 + Math.random() * 55;
+        const dx = Math.cos(angle) * dist;
+        const dy = Math.sin(angle) * dist - 20;
+
+        requestAnimationFrame(() => {
+          spark.style.transform = `translate(${dx}px, ${dy}px) scale(1.25)`;
+          spark.style.opacity = '0';
+        });
+
+        setTimeout(() => spark.remove(), 900);
+      }
+    }
+  </script>
+</body>
+</html>
